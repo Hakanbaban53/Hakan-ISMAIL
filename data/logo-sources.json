@@ -1,0 +1,17 @@
+{
+  "Zarestia-Dev/rclone-manager": {
+    "page": "https://flathub.org/en/apps/io.github.zarestia_dev.rclone-manager",
+    "png": "https://dl.flathub.org/media/io/github/zarestia_dev.rclone-manager/6ef6088b60561eeb315b943371db243a/icons/128x128/io.github.zarestia_dev.rclone-manager.png",
+    "preview": "https://imgproxy.flathub.org/insecure/dpr%3A1/f%3Awebp/q%3A100/rs%3Afit%3A128%3A128/aHR0cHM6Ly9kbC5mbGF0aHViLm9yZy9tZWRpYS9pby9naXRodWIvemFyZXN0aWFfZGV2LnJjbG9uZS1tYW5hZ2VyLzZlZjYwODhiNjA1NjFlZWIzMTViOTQzMzcxZGIyNDNhL2ljb25zLzEyOHgxMjgvaW8uZ2l0aHViLnphcmVzdGlhX2Rldi5yY2xvbmUtbWFuYWdlci5wbmc"
+  },
+  "Hakanbaban53/Firefox-Theme-Installer": {
+    "page": "https://github.com/Hakanbaban53/Firefox-Theme-Installer",
+    "ref": "main",
+    "path": "src/assets/firefox.ico",
+    "preview": "https://raw.githubusercontent.com/Hakanbaban53/Firefox-Theme-Installer/main/src/assets/firefox.ico"
+  },
+  "Zarestia-Dev/rcman": {
+    "page": "https://hakanismail.info/zarestia/rcman/",
+    "site": "https://hakanismail.info/zarestia/rcman/"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "snapshot": null,
+  "source": "Initial selection from public GitHub pages; repository states may have changed. Run npm run sync:github to refresh.",
+  "projects": [
+    {
+      "id": "Zarestia-Dev/rclone-manager",
+      "name": "RClone Manager",
+      "owner": "Zarestia",
+      "language": "TypeScript",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "Angular"
+      ],
+      "kind": "app",
+      "featured": true,
+      "archived": false,
+      "url": "https://github.com/Zarestia-Dev/rclone-manager",
+      "site": "https://hakanismail.info/zarestia/rclone-manager/",
+      "descriptionKey": "projects.rclone-manager.description"
+    },
+    {
+      "id": "Zarestia-Dev/rcman",
+      "name": "rcman",
+      "owner": "Zarestia",
+      "language": "Rust",
+      "stack": [
+        "Configuration",
+        "Library"
+      ],
+      "kind": "library",
+      "featured": true,
+      "archived": false,
+      "url": "https://github.com/Zarestia-Dev/rcman",
+      "site": "https://hakanismail.info/zarestia/rcman/",
+      "descriptionKey": "projects.rcman.description"
+    },
+    {
+      "id": "Zarestia-Dev/rclone-manager-website",
+      "name": "RClone Manager Website",
+      "owner": "Zarestia",
+      "language": "TypeScript",
+      "stack": [
+        "Angular",
+        "Documentation"
+      ],
+      "kind": "web",
+      "featured": false,
+      "archived": false,
+      "url": "https://github.com/Zarestia-Dev/rclone-manager-website",
+      "site": "https://hakanismail.info/zarestia/rclone-manager/docs/",
+      "descriptionKey": "projects.rclone-manager-website.description"
+    },
+    {
+      "id": "Hakanbaban53/Firefox-Theme-Installer",
+      "name": "Firefox Theme Installer",
+      "owner": "Personal",
+      "language": "Python",
+      "stack": [],
+      "kind": "app",
+      "featured": false,
+      "archived": false,
+      "url": "https://github.com/Hakanbaban53/Firefox-Theme-Installer",
+      "descriptionKey": "projects.firefox-theme-installer.description"
+    },
+    {
+      "id": "Hakanbaban53/Virtual-CANDY",
+      "name": "Virtual CANDY",
+      "owner": "Personal",
+      "language": "Python",
+      "stack": [],
+      "kind": "terminal",
+      "featured": false,
+      "archived": true,
+      "url": "https://github.com/Hakanbaban53/Virtual-CANDY",
+      "descriptionKey": "projects.virtual-candy.description"
+    },
+    {
+      "id": "Hakanbaban53/RealFire",
+      "name": "RealFire",
+      "owner": "Personal",
+      "language": "JavaScript",
+      "stack": [],
+      "kind": "web",
+      "featured": false,
+      "archived": true,
+      "url": "https://github.com/Hakanbaban53/RealFire",
+      "descriptionKey": "projects.realfire.description"
+    }
+  ]
+}
