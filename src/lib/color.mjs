@@ -26,10 +26,10 @@ export function perceptualToHex(raw,model) {
     if(parts.length!==3||parts.some(p=>!p.trim()||!Number.isFinite(Number(p))))throw Error('Enter three comma-separated numbers.');
     let [L,a,b]=parts.map(Number);
     if(model==='oklch') {
-        if(L<0||L>1||a<0||a>0.5||b<0||b>360)throw Error('OKLCH: lightness 0–1, chroma 0–0.5, hue 0–360.');
+        if(L<0||L>1||a<0||a>0.5||b<0||b>360)throw Error('OKLCH: lightness 0-1, chroma 0-0.5, hue 0-360.');
         const h=b*Math.PI/180;
         [a,b]=[a*Math.cos(h),a*Math.sin(h)];
-    } else if(model!=='oklab'||L<0||L>1||Math.abs(a)>0.5||Math.abs(b)>0.5)throw Error('OKLab lightness must be 0–1; a and b must be between −0.5 and 0.5.');
+    } else if(model!=='oklab'||L<0||L>1||Math.abs(a)>0.5||Math.abs(b)>0.5)throw Error('OKLab lightness must be 0-1; a and b must be between −0.5 and 0.5.');
     const l=(L+0.3963377774*a+0.2158037573*b)**3;
     const m=(L-0.1055613458*a-0.0638541728*b)**3;
     const s=(L-0.0894841775*a-1.2914855480*b)**3;

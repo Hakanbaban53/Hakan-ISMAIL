@@ -409,7 +409,7 @@ export function mountTool(scope, tool, {restored = false} = {}) {
         case 'random': {
             const calculate = () => run(() => {
                 const count=Number(value('password-count'));
-                if(!Number.isInteger(count)||count<1||count>20)throw Error('Generate 1–20 passwords at a time.');
+                if(!Number.isInteger(count)||count<1||count>20)throw Error('Generate 1-20 passwords at a time.');
                 const groups=[...scope.querySelectorAll('[name=password-group]:checked')].map(e=>e.value);
                 set('output',Array.from({length:count},()=>generatePassword(value('password-length'),groups,$('password-ambiguous').checked)).join('\n'));
             });

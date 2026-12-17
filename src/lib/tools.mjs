@@ -68,7 +68,7 @@ export function chmodFromBits(bits, special = [false, false, false]) {
     return { octal: (flags ? String(flags) : '') + nums.join(''), symbolic: symbols.join(''), explicit };
 }
 export function bitsFromChmod(mode) {
-    if (!/^[0-7]{3,4}$/.test(String(mode))) throw Error('Use three or four octal digits (000–7777).');
+    if (!/^[0-7]{3,4}$/.test(String(mode))) throw Error('Use three or four octal digits (000-7777).');
     return [...String(mode).slice(-3)].flatMap(n => [4, 2, 1].map(bit => Boolean(Number(n) & bit)));
 }
 export function specialFromChmod(mode) {
@@ -278,7 +278,7 @@ export function colorInput(raw, model = 'hex') {
         if ([a,b,c].some(v=>v<0||v>255||!Number.isInteger(v))) throw Error('RGB channels must be integers from 0 to 255.');
         return '#' + [a,b,c].map(v=>v.toString(16).padStart(2,'0')).join('');
     }
-    if (model !== 'hsl' || a < 0 || a > 360 || b < 0 || b > 100 || c < 0 || c > 100) throw Error('HSL: hue 0–360, saturation and lightness 0–100.');
+    if (model !== 'hsl' || a < 0 || a > 360 || b < 0 || b > 100 || c < 0 || c > 100) throw Error('HSL: hue 0-360, saturation and lightness 0-100.');
     const l = c/100, s = b/100, amplitude = s*Math.min(l,1-l);
     const channel = n => { const k=(n+a/30)%12; return Math.round(255*(l-amplitude*Math.max(-1,Math.min(k-3,9-k,1)))); };
     return colorInput([channel(0),channel(8),channel(4)].join(','),'rgb');
@@ -459,7 +459,7 @@ export function regexMatches(pattern, flags, text, ranges = null) {
     let outputSize=0;
     for(const m of matchRecords(pattern,flags,text)) {
         ranges?.push([m.index,m.index+m[0].length]);
-        matches.push(`${m.index}–${m.index+m[0].length}: ${JSON.stringify(m[0])}${m.length>1?'\n  Groups: '+JSON.stringify(m.slice(1)):''}${m.groups?'\n  Named groups: '+JSON.stringify(m.groups):''}`);
+        matches.push(`${m.index}-${m.index+m[0].length}: ${JSON.stringify(m[0])}${m.length>1?'\n  Groups: '+JSON.stringify(m.slice(1)):''}${m.groups?'\n  Named groups: '+JSON.stringify(m.groups):''}`);
         outputSize+=matches.at(-1).length;
         if(outputSize>200000)throw Error('Regex match output exceeds 200,000 characters.');
     }
@@ -795,7 +795,7 @@ export function analyzeHeaders(raw) {
 }
 
 function compileRegex(pattern,flags,text) {
-    if(!pattern||pattern.length>500||text.length>50000)throw Error('Pattern must contain 1–500 characters; text is limited to 50,000 characters.');
+    if(!pattern||pattern.length>500||text.length>50000)throw Error('Pattern must contain 1-500 characters; text is limited to 50,000 characters.');
     if(!/^[gimsuy]*$/.test(flags)||new Set(flags).size!==flags.length)throw Error('Choose unique flags from g, i, m, s, u, y.');
     return new RegExp(pattern,flags);
 }

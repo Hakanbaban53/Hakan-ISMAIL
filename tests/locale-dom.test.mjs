@@ -29,7 +29,7 @@ test('language switches affect registered text/attributes, never literal data; w
     const choices=['auto','en','tr','de'].map(widget);
     const widgets = {'.language-switch':widget(''),'#language-remember':widget(''),'#language-current':widget(''),'#language-storage-error':widget('')};
     globalThis.document={
-        documentElement:root,title:'Tools — Hakan İSMAİL',
+        documentElement:root,title:'Tools - Hakan İSMAİL',
         createTreeWalker(element,type){
             assert.equal(type,128);
             let i=0;return {nextNode:()=>element.comments[i++]??null};
@@ -60,5 +60,5 @@ test('language switches affect registered text/attributes, never literal data; w
     release();choose('en');
     assert.equal(label.data,'Today');assert.equal(input.getAttribute('placeholder'),'Search tools…');
     assert.equal(workspaceLabel.data,'Kopieren'); // No further translations after release.
-    assert.equal(document.title,'Tools — Hakan İSMAİL');
+    assert.equal(document.title,'Tools - Hakan İSMAİL');
 });

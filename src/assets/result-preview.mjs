@@ -51,6 +51,6 @@ export function jwtPreview(scope,parts) {
         details.append(label(el('h3'),name));const pre=el('pre',JSON.stringify(value,null,2));pre.className='output';details.append(pre);
     }
     details.append(label(el('h3'),"labels.signature-unverified"));
-    const signature=el('pre',parts.signature||'—');signature.className='output';details.append(signature);
+    const signature=el('pre',parts.signature||'-');signature.className='output';details.append(signature);
     details.append(label(el('p'),"labels.signature-not-verified"));
 }

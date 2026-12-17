@@ -17,7 +17,7 @@ export function vlsmAllocation(parent, requests, { pointToPoint = false } = {}) 
     const start = BigInt(ipv4ToInt(network.split('/')[0]));
     const end = start + BigInt(total);
     const lines = boundedText(requests, 16000, 'Requests').trim().split(/\r?\n/).filter(x => x.trim());
-    if (!lines.length || lines.length > 128) throw Error('Enter 1–128 requests, one name: hosts per line.');
+    if (!lines.length || lines.length > 128) throw Error('Enter 1-128 requests, one name: hosts per line.');
     const seen = new Set();
     const wanted = lines.map((line, index) => {
         const match = /^\s*([\w .-]{1,48}):\s*(\d{1,10})\s*$/.exec(line);
@@ -49,7 +49,7 @@ export function vlsmAllocation(parent, requests, { pointToPoint = false } = {}) 
 export function formatVlsmPlan(plan,format='text') {
     if(format==='json')return JSON.stringify(plan,null,2);
     if(format!=='text')throw Error('Choose text or JSON output.');
-    const rows=plan.subnets.map(r=>`${r.name}: ${r.network}\n  Requested: ${r.requested} · Usable: ${r.usable}\n  Hosts: ${r.first} – ${r.last}\n  Broadcast: ${r.broadcast}`);
+    const rows=plan.subnets.map(r=>`${r.name}: ${r.network}\n  Requested: ${r.requested} · Usable: ${r.usable}\n  Hosts: ${r.first} - ${r.last}\n  Broadcast: ${r.broadcast}`);
     return `Parent: ${plan.parent}\nAllocated addresses: ${plan.allocated} / ${plan.allocated+plan.unallocated}\nUnallocated addresses: ${plan.unallocated}\n\n${rows.join('\n\n')}\n\nUnallocated CIDRs:\n${plan.free.join('\n')||'None'}`;
 }
 export function vlsmPlan(parent,requests,{pointToPoint=false,format='text'}={}) {
@@ -152,7 +152,7 @@ function displayBytes(bytes) {
 export function raidPlan(level, drives, unit, {spares=0,reserve=0}={}) {
     if(!Object.hasOwn(driveUnits,unit))throw Error('Choose a drive size unit.');
     const sizes=boundedText(drives,4000,'Drive list').trim().split(/[\s,]+/);
-    if(sizes.length<2||sizes.length>64||sizes.some(s=>!/^\d{1,24}(?:\.\d{1,9})?$/.test(s)))throw Error('Enter 2–64 positive drive capacities (up to 9 decimal places).');
+    if(sizes.length<2||sizes.length>64||sizes.some(s=>!/^\d{1,24}(?:\.\d{1,9})?$/.test(s)))throw Error('Enter 2-64 positive drive capacities (up to 9 decimal places).');
     const bytes=sizes.map(size=>{const [whole,fraction='']=size.split('.');const n=BigInt(whole+fraction)*driveUnits[unit],d=10n**BigInt(fraction.length);if(n%d||n/d===0n)throw Error('Each drive must be a positive whole-byte capacity.');return n/d;});
     const spareCount=integer(spares,0,bytes.length-2,'Hot spares'), reserved=integer(reserve,0,99,'Capacity reservation');
     const spareBytes=spareCount?bytes.splice(bytes.length-spareCount).reduce((a,b)=>a+b,0n):0n;

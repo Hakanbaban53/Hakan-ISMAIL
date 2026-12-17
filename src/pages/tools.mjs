@@ -76,7 +76,7 @@ function advancedCronField(f, i) {
         const n=f.min+j;
         return `<label><input type="checkbox" name="${id}-values" value="${n}"${f.initial.includes(n)?' checked':''}><span>${f.labels?.[j] ?? String(n).padStart(2,'0')}</span></label>`;
     }).join('');
-    return `<details class="cron-editor"><summary><span>${f.name}<small>${i===4?l("labels.value-06-sun-0-or-7"):`${f.min}–${f.max}`}</small></span><code id="${id}-summary">${f.initial.join(',')||'*'}</code></summary><div class="cron-editor-body">
+    return `<details class="cron-editor"><summary><span>${f.name}<small>${i===4?l("labels.value-06-sun-0-or-7"):`${f.min}-${f.max}`}</small></span><code id="${id}-summary">${f.initial.join(',')||'*'}</code></summary><div class="cron-editor-body">
     ${field(l("labels.match"),`${id}-mode`,select(`${id}-mode`,[['any',l("labels.any-value")],['values',l("labels.specific-values")],['range',l("labels.range-with-step")],['step',l("labels.every-n-values")],['custom',l("labels.custom-field")]],f.initial.length?'values':'any'))}
     <fieldset id="${id}-choices" class="field"${f.initial.length?'':' hidden'}><legend>${l(["labels.select-minute","labels.select-hour","labels.select-day-of-month","labels.select-month","labels.select-weekday"][i])}</legend><div class="actions compact"><button class="btn" type="button" data-cron-select="${i}:all">${l("labels.select-all")}</button><button class="btn" type="button" data-cron-select="${i}:none">${l("common.clear")}</button></div><div class="cron-choice-grid">${choices}</div></fieldset>
     <div class="fields-row" id="${id}-range" hidden>${field(l("labels.from"),`${id}-start`,numeric(`${id}-start`,f.min,f.min,f.max))}${field(l("labels.through"),`${id}-end`,numeric(`${id}-end`,f.max,f.min,f.max))}</div>

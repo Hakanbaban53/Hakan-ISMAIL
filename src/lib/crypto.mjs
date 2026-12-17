@@ -77,7 +77,7 @@ export async function hmacBytes(bytes,algorithm,key,encoding='utf8') {
     if(!['SHA-256','SHA-384','SHA-512'].includes(algorithm))throw Error('HMAC supports SHA-256, SHA-384 and SHA-512.');
     if(!globalThis.crypto?.subtle)throw Error('HMAC requires HTTPS or localhost.');
     key=String(key);
-    if(!key.length||key.length>8192)throw Error('Enter a key of 1–8192 characters.');
+    if(!key.length||key.length>8192)throw Error('Enter a key of 1-8192 characters.');
     let secret;
     if(encoding==='utf8')secret=new TextEncoder().encode(key);
     else if(encoding==='hex'){

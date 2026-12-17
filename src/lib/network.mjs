@@ -96,7 +96,7 @@ function mergedRanges(raw, version) {
     const text = String(raw);
     if (text.length > 100000) throw Error('Network list exceeds 100,000 characters.');
     const lines = text.trim().split(/\s+/).filter(Boolean);
-    if (!lines.length || lines.length > 1024) throw Error('Enter 1–1024 CIDR prefixes.');
+    if (!lines.length || lines.length > 1024) throw Error('Enter 1-1024 CIDR prefixes.');
     const ranges = lines.map(line => networkRange(line, version)).sort((a,b) => a.first < b.first ? -1 : a.first > b.first ? 1 : 0);
     const merged = [];
     for (const range of ranges) {

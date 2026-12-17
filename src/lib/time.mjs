@@ -259,7 +259,7 @@ export function dateFromISO(raw) {
 }
 export function timestampZones(date,zones) {
     if(!(date instanceof Date)||!Number.isFinite(date.getTime()))throw Error('Choose a valid instant.');
-    if(!Array.isArray(zones)||!zones.length||zones.length>16||zones.some(z=>typeof z!=='string'||z.length>100))throw Error('Choose 1–16 time zones.');
+    if(!Array.isArray(zones)||!zones.length||zones.length>16||zones.some(z=>typeof z!=='string'||z.length>100))throw Error('Choose 1-16 time zones.');
     return ['UTC instant: '+date.toISOString(),...zones.map(zone=>{
         try {
             const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZoneName:'longOffset'});

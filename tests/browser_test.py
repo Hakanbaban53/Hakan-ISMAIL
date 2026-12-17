@@ -22,7 +22,7 @@ def semantic_locale_checks(p):
  p.goto(ORIGIN+'/tools/journal/');p.wait_for_function("document.documentElement.dataset.siteReady==='true'")
  for lang,label,title in [('tr','Bugün','Journal sorgusu oluşturucu'),('de','Heute','Journal-Abfrageeditor'),('en','Today','Journal query builder')]:
   select_language(p,lang);expect(p.locator('#journal-range option[value=today]')).to_have_text(label)
-  expect(p.locator('#journal-range')).to_have_value('today');expect(p).to_have_title(title+' — Hakan İSMAİL')
+  expect(p.locator('#journal-range')).to_have_value('today');expect(p).to_have_title(title+' - Hakan İSMAİL')
  p.goto(ORIGIN+'/tools/json/');p.wait_for_function("document.documentElement.dataset.siteReady==='true'")
  p.locator('#json').fill('{"Copy":"Today"}');p.locator('#format').click()
  before=p.locator('#output').text_content()
